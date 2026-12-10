@@ -252,18 +252,18 @@ body { background: #141416; color: var(--ink); } .site-shell { background: radia
 .audio-play-button::before { border-bottom: 7px solid transparent; border-left: 10px solid currentColor; border-top: 7px solid transparent; content: ''; display: block; height: 0; margin-left: 3px; width: 0; }
 .play-button.is-playing::before,
 .audio-play-button.is-playing::before { background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px, currentColor 6px 9px); border: 0; height: 14px; margin-left: 0; width: 9px; }
-.redirect-icon { display: inline-block; font-size: 0; height: .82em; line-height: 1; margin-left: .28em; position: relative; transform: translateY(-.04em); width: .82em; }
+.redirect-icon { display: inline-block; font-size: 0; height: .82rem; line-height: 1; margin-left: .28em; position: relative; transform: translateY(-.04em); width: .82rem; }
 .redirect-icon::before,
 .button-ghost > span:not(.redirect-icon)::before,
 .contact-submit > span:not(.redirect-icon)::before,
-.about-links a > span::before { background: currentColor; content: ''; height: 1px; position: absolute; right: 0; top: .58em; transform: rotate(-45deg); transform-origin: right center; width: .72em; }
+.about-links a > span::before { background: currentColor; content: ''; height: 1px; position: absolute; right: 0; top: .48rem; transform: rotate(-45deg); transform-origin: right center; width: .72rem; }
 .redirect-icon::after,
 .button-ghost > span:not(.redirect-icon)::after,
 .contact-submit > span:not(.redirect-icon)::after,
-.about-links a > span::after { border-right: 1px solid currentColor; border-top: 1px solid currentColor; content: ''; height: .3em; position: absolute; right: 0; top: .12em; width: .3em; }
+.about-links a > span::after { border-right: 1px solid currentColor; border-top: 1px solid currentColor; content: ''; height: .3rem; position: absolute; right: 0; top: .08rem; width: .3rem; }
 .button-ghost > span:not(.redirect-icon),
 .contact-submit > span:not(.redirect-icon),
-.about-links a > span { display: inline-block; font-size: 0; height: .82em; margin-left: .28em; position: relative; vertical-align: middle; width: .82em; }
+.about-links a > span { display: inline-block; font-size: 0; height: .82rem; margin-left: .28em; position: relative; vertical-align: middle; width: .82rem; }
 
 .menu-toggle { align-items: center; background: transparent; border: 1px solid #aaa0ff; border-radius: 0; display: none; flex-direction: column; gap: 4px; height: 38px; justify-content: center; padding: 0; width: 42px; }
 .menu-toggle i { background: #f7f5ff; display: block; height: 1px; transition: transform .2s ease, opacity .2s ease; width: 16px; }
