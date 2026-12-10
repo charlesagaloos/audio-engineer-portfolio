@@ -4,6 +4,9 @@ node_modules
 vendor
 storage/logs
 public/build
+public/hot
+public/storage
+public/fonts-manifest.dev.json
 storage/framework/cache/*
 storage/framework/sessions/*
 storage/framework/views/*
