@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
-const RedirectIcon = () => '↗';
+const RedirectIcon = () => '↗︎';
 const PlayIcon = ({ paused = false }) => <span className={paused ? 'play-icon is-paused' : 'play-icon'} aria-hidden="true" />;
 
 const projects = [
@@ -479,7 +479,7 @@ function App() {
 
         <main id="top">
             <section className="hero wrap">
-                <div className="hero-copy"><p className="eyebrow">Charles Agaloos · Mixing + mastering</p><h1>Make your<br /><em>music hit.</em></h1><p className="hero-intro">Mixing and mastering only for independent artists who want their records to feel bigger, cleaner, and unmistakably theirs.</p><div className="hero-actions"><a className="button button-dark" href="#work">Explore the work <span>↓</span></a><a className="button button-ghost" href="#contact">Let’s talk ↗</a></div></div>
+                <div className="hero-copy"><p className="eyebrow">Charles Agaloos · Mixing + mastering</p><h1>Make your<br /><em>music hit.</em></h1><p className="hero-intro">Mixing and mastering only for independent artists who want their records to feel bigger, cleaner, and unmistakably theirs.</p><div className="hero-actions"><a className="button button-dark" href="#work">Explore the work <span>↓</span></a><a className="button button-ghost" href="#contact">Let’s talk ↗︎</a></div></div>
                 <div className="hero-art"><div className="glow-ring ring-one"></div><div className="glow-ring ring-two"></div><div className="artist-orbit"><img src="/images/joh-pic.jpg" alt="JOH artist profile portrait" /></div><div className="wrapped-joh">JOH</div><div className="orbit-dot dot-one"></div><div className="orbit-dot dot-two"></div><span className="art-label label-one">LISTEN<br />CLOSELY</span><span className="art-label label-two">CA / JOH</span></div>
             </section>
 
