@@ -244,3 +244,12 @@ body { background: #141416; color: var(--ink); } .site-shell { background: radia
 @media (max-width: 1000px) { .gallery-item-1, .gallery-item-4, .gallery-item-7 { grid-column: span 7; } .gallery-item-2, .gallery-item-5 { grid-column: span 5; } .gallery-item-3, .gallery-item-6, .gallery-item-8 { grid-column: span 6; margin-top: 0; } }
 @media (max-width: 1000px) { .gallery-video-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 800px) { .gallery-hero { padding: 55px 0 55px; } .gallery-hero-meta { flex-direction: column; gap: 8px; margin-top: 38px; } .gallery-grid-section { padding-bottom: 80px; } .gallery-grid { display: grid; gap: 38px 15px; grid-template-columns: repeat(2, 1fr); } .gallery-item-1, .gallery-item-2, .gallery-item-3, .gallery-item-4, .gallery-item-5, .gallery-item-6, .gallery-item-7, .gallery-item-8, .gallery-item-extra { grid-column: span 1; margin-top: 0; } .gallery-item-1, .gallery-item-4, .gallery-item-7 { grid-column: span 2; } .gallery-item figcaption { display: block; } .gallery-item figcaption h2 { font-size: 17px; } .gallery-item figcaption > span { display: block; margin-top: 6px; max-width: none; text-align: left; } .gallery-note { padding: 75px 0; } .gallery-note-inner { gap: 35px; grid-template-columns: 1fr; } .gallery-video-section { padding: 78px 0 90px; } .gallery-video-grid { grid-template-columns: 1fr; } .gallery-video-card video { height: 390px; } }
+
+/* Shared icon treatment: compact controls stay legible on touch screens. */
+.play-button,
+.audio-play-button { font-size: 0; padding: 0; }
+.play-button::before,
+.audio-play-button::before { border-bottom: 7px solid transparent; border-left: 10px solid currentColor; border-top: 7px solid transparent; content: ''; display: block; height: 0; margin-left: 3px; width: 0; }
+.play-button.is-playing::before,
+.audio-play-button.is-playing::before { background: linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px, currentColor 6px 9px); border: 0; height: 14px; margin-left: 0; width: 9px; }
+.redirect-icon { display: inline-block; font-size: 1em; line-height: 1; margin-left: .18em; transform: translateY(-.06em); }

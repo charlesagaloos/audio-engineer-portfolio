@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
+const RedirectIcon = () => <span className="redirect-icon" aria-hidden="true">↗</span>;
+const PlayIcon = ({ paused = false }) => <span className={paused ? 'play-icon is-paused' : 'play-icon'} aria-hidden="true" />;
+
 const projects = [
     { title: 'Play No Games', artist: 'Ant$', type: 'Mixed + mastered', genre: '100K+ streams', image: '/images/optimized/projects/play-no-games.jpg', audioSrc: '/media/releases/play-no-games.mp3', spotifyUrl: 'https://open.spotify.com/track/4LKMwbD4qi6dawvR5Ez6Ee', color: 'pink', note: 'The client release that crossed 100K Spotify streams. Built around a clear vocal, controlled low end, and a master that translates.' },
     { title: 'Dapit-Hapon', artist: 'Ant$', type: 'Mixed + mastered', genre: 'Digital release', image: '/images/optimized/projects/dapit-hapon.jpg', audioSrc: '/media/releases/dapit-hapon.mp3', spotifyUrl: 'https://open.spotify.com/track/1xNmzASp4818Xf7nsrGna8', color: 'blue', note: 'A detailed, atmospheric record shaped for vocal presence, separation, and a wide but focused image.' },
@@ -69,13 +72,13 @@ const clientYoutubeUrl = 'https://www.youtube.com/@zarckaroo5928/featured';
 
 function ClientWorkPage() {
     return <div className="site-shell client-page">
-        <header className="nav wrap"><a className="wordmark" href="/"><img className="wordmark-logo" src="/images/joh-logo.png" alt="JOH logo" /> <span>Charles Agaloos</span></a><nav><a href="/">Home</a><a href="#client-releases">Releases</a><a href={clientYoutubeUrl} target="_blank" rel="noreferrer">YouTube ↗</a><a className="nav-cta" href="/#contact">Start a project ↗</a></nav></header>
+        <header className="nav wrap"><a className="wordmark" href="/"><img className="wordmark-logo" src="/images/joh-logo.png" alt="JOH logo" /> <span>Charles Agaloos</span></a><nav><a href="/">Home</a><a href="#client-releases">Releases</a><a href={clientYoutubeUrl} target="_blank" rel="noreferrer">YouTube <RedirectIcon /></a><a className="nav-cta" href="/#contact">Start a project <RedirectIcon /></a></nav></header>
         <main>
-            <section className="client-page-hero wrap"><div><p className="eyebrow">Client work · mixing + mastering</p><h1>Records I helped<br /><em>bring to life.</em></h1><p className="client-page-intro">A focused archive of releases I mixed and mastered for artists. No beat production — just detailed, release-ready audio work.</p><div className="client-page-actions"><a className="button button-dark" href={clientYoutubeUrl} target="_blank" rel="noreferrer">Watch the client channel ↗</a><a className="button button-ghost" href="/#contact">Work with Charles</a></div></div><div className="client-page-stamp"><strong>100K+</strong><span>Spotify streams</span><small>Play No Games · Ant$</small></div></section>
-            <section id="client-releases" className="client-releases wrap"><div className="section-heading"><div><p className="eyebrow">Selected client releases</p><h2>Ant$<br /><em>projects.</em></h2></div><p className="section-note">Mixed + mastered credits<br />for independent releases.</p></div><div className="client-release-grid">{projects.map((project, index) => <article className="client-release-card" key={project.title}><div className="client-release-art"><img src={project.image} alt={`${project.title} cover art`} /><span>0{index + 1}</span><a aria-label={`Listen to ${project.title} on Spotify`} className="play-button" href={project.spotifyUrl} target="_blank" rel="noreferrer">▶</a></div><div className="client-release-meta"><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p>{project.artist}</p><p className="client-release-note">{project.note}</p><a className="project-link" href={project.spotifyUrl} target="_blank" rel="noreferrer">Listen on Spotify ↗</a></div></article>)}</div></section>
-            <section className="client-channel"><div className="wrap client-channel-inner"><div><p className="eyebrow">More from the artist</p><h2>Watch the<br /><em>client channel.</em></h2><p>Explore more of the artist’s releases, visuals, and music on YouTube.</p></div><a className="channel-button" href={clientYoutubeUrl} target="_blank" rel="noreferrer">Visit Zarckaroo on YouTube <span>↗</span></a></div></section>
+            <section className="client-page-hero wrap"><div><p className="eyebrow">Client work · mixing + mastering</p><h1>Records I helped<br /><em>bring to life.</em></h1><p className="client-page-intro">A focused archive of releases I mixed and mastered for artists. No beat production — just detailed, release-ready audio work.</p><div className="client-page-actions"><a className="button button-dark" href={clientYoutubeUrl} target="_blank" rel="noreferrer">Watch the client channel <RedirectIcon /></a><a className="button button-ghost" href="/#contact">Work with Charles</a></div></div><div className="client-page-stamp"><strong>100K+</strong><span>Spotify streams</span><small>Play No Games · Ant$</small></div></section>
+            <section id="client-releases" className="client-releases wrap"><div className="section-heading"><div><p className="eyebrow">Selected client releases</p><h2>Ant$<br /><em>projects.</em></h2></div><p className="section-note">Mixed + mastered credits<br />for independent releases.</p></div><div className="client-release-grid">{projects.map((project, index) => <article className="client-release-card" key={project.title}><div className="client-release-art"><img src={project.image} alt={`${project.title} cover art`} /><span>0{index + 1}</span><a aria-label={`Listen to ${project.title} on Spotify`} className="play-button" href={project.spotifyUrl} target="_blank" rel="noreferrer">▶</a></div><div className="client-release-meta"><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p>{project.artist}</p><p className="client-release-note">{project.note}</p><a className="project-link" href={project.spotifyUrl} target="_blank" rel="noreferrer">Listen on Spotify <RedirectIcon /></a></div></article>)}</div></section>
+            <section className="client-channel"><div className="wrap client-channel-inner"><div><p className="eyebrow">More from the artist</p><h2>Watch the<br /><em>client channel.</em></h2><p>Explore more of the artist’s releases, visuals, and music on YouTube.</p></div><a className="channel-button" href={clientYoutubeUrl} target="_blank" rel="noreferrer">Visit Zarckaroo on YouTube <RedirectIcon /></a></div></section>
         </main>
-        <footer className="footer wrap"><span>© {new Date().getFullYear()} Charles Agaloos</span><span>Mixing + mastering only.</span><a href="/">Back to portfolio ↗</a></footer>
+        <footer className="footer wrap"><span>© {new Date().getFullYear()} Charles Agaloos</span><span>Mixing + mastering only.</span><a href="/">Back to portfolio <RedirectIcon /></a></footer>
     </div>;
 }
 
@@ -109,7 +112,7 @@ function GalleryPage() {
     }, []);
 
     return <div className="site-shell gallery-page">
-        <header className="nav wrap"><a className="wordmark" href="/"><img className="wordmark-logo" src="/images/joh-logo.png" alt="JOH logo" /> <span>Charles Agaloos</span></a><nav><a href="/">Home</a><a href="#gallery-grid">Gallery</a><a href="/#work">Client work</a><a className="nav-cta" href="/#contact">Start a project ↗</a></nav></header>
+        <header className="nav wrap"><a className="wordmark" href="/"><img className="wordmark-logo" src="/images/joh-logo.png" alt="JOH logo" /> <span>Charles Agaloos</span></a><nav><a href="/">Home</a><a href="#gallery-grid">Gallery</a><a href="/#work">Client work</a><a className="nav-cta" href="/#contact">Start a project <RedirectIcon /></a></nav></header>
         <main>
             <section className="gallery-hero wrap"><p className="eyebrow">Visual archive · mixing + music</p><h1>Inside the<br /><em>sound.</em></h1><p>Artist identity, studio sessions, live moments, and release stories connected to the records I mix and master.</p><div className="gallery-hero-meta"><span>06 images · 9 videos</span><span>Mixing · mastering · music</span></div></section>
             <section id="gallery-grid" className="gallery-grid-section wrap"><div className="gallery-grid">{galleryImages.map((item, index) => <figure className={`gallery-item ${index < 8 ? `gallery-item-${index + 1}` : 'gallery-item-extra'}`} key={item.title}><div className="gallery-image"><img src={item.image} alt={item.title} loading={index > 2 ? 'lazy' : 'eager'} /></div><figcaption><div><p className="eyebrow">{item.label}</p><h2>{item.title}</h2></div><span>{item.detail}</span></figcaption></figure>)}</div></section>
@@ -179,7 +182,7 @@ function App() {
                 event.preventDefault();
                 if (project) toggleReleaseAudio(project);
             };
-            button.textContent = activeRelease === title ? 'Ⅱ' : '▶';
+            button.classList.toggle('is-playing', activeRelease === title);
             button.addEventListener('click', handleClick);
             return [button, handleClick];
         });
@@ -449,6 +452,10 @@ function App() {
         const composeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('justonehart@gmail.com')}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         window.location.href = composeUrl;
     };
+
+    useEffect(() => {
+        document.querySelector('.audio-play-button')?.classList.toggle('is-playing', isBeforeAfterPlaying);
+    }, [isBeforeAfterPlaying]);
 
     return <div className="site-shell">
         <header className="nav wrap"><a className="wordmark" href="#top"><img className="wordmark-logo" src="/images/joh-logo.png" alt="JOH logo" /> <span>Charles Agaloos</span></a><nav><a href="#services">Services</a><a href="#work">Client work</a><a href="/gallery">Gallery</a><a href="#originals">Originals</a><a href="#process">Process</a><a href="#contact">Contact</a><a className="nav-cta" href="#contact">Start a project <span>↗</span></a></nav></header>
