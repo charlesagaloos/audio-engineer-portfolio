@@ -70,9 +70,26 @@ const galleryVideos = [
 ];
 const clientYoutubeUrl = 'https://www.youtube.com/@zarckaroo5928/featured';
 
+function SiteNav() {
+    const [menuOpen, setMenuOpen] = useState(false);
+    const homePath = window.location.pathname === '/' ? '' : '/';
+    const links = [
+        ['Services', `${homePath}#services`],
+        ['Client work', `${homePath}#work`],
+        ['Gallery', '/gallery'],
+        ['Originals', `${homePath}#originals`],
+        ['Process', `${homePath}#process`],
+        ['Contact', `${homePath}#contact`],
+    ];
+
+    const closeMenu = () => setMenuOpen(false);
+
+    return <header className="nav wrap site-nav"><a className="wordmark" href={homePath || '#top'} onClick={closeMenu}><img className="wordmark-logo" src="/images/joh-logo.png" alt="JOH logo" /> <span>Charles Agaloos</span></a><button aria-controls="site-navigation" aria-expanded={menuOpen} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} className={menuOpen ? 'menu-toggle is-open' : 'menu-toggle'} onClick={() => setMenuOpen(open => !open)} type="button"><i></i><i></i><i></i></button><nav className={menuOpen ? 'site-nav-links is-open' : 'site-nav-links'} id="site-navigation">{links.map(([label, href]) => <a href={href} key={label} onClick={closeMenu}>{label}</a>)}<a className="nav-cta" href={`${homePath}#contact`} onClick={closeMenu}>Start a project <RedirectIcon /></a></nav></header>;
+}
+
 function ClientWorkPage() {
     return <div className="site-shell client-page">
-        <header className="nav wrap"><a className="wordmark" href="/"><img className="wordmark-logo" src="/images/joh-logo.png" alt="JOH logo" /> <span>Charles Agaloos</span></a><nav><a href="/">Home</a><a href="#client-releases">Releases</a><a href={clientYoutubeUrl} target="_blank" rel="noreferrer">YouTube <RedirectIcon /></a><a className="nav-cta" href="/#contact">Start a project <RedirectIcon /></a></nav></header>
+        <SiteNav />
         <main>
             <section className="client-page-hero wrap"><div><p className="eyebrow">Client work · mixing + mastering</p><h1>Records I helped<br /><em>bring to life.</em></h1><p className="client-page-intro">A focused archive of releases I mixed and mastered for artists. No beat production — just detailed, release-ready audio work.</p><div className="client-page-actions"><a className="button button-dark" href={clientYoutubeUrl} target="_blank" rel="noreferrer">Watch the client channel <RedirectIcon /></a><a className="button button-ghost" href="/#contact">Work with Charles</a></div></div><div className="client-page-stamp"><strong>100K+</strong><span>Spotify streams</span><small>Play No Games · Ant$</small></div></section>
             <section id="client-releases" className="client-releases wrap"><div className="section-heading"><div><p className="eyebrow">Selected client releases</p><h2>Ant$<br /><em>projects.</em></h2></div><p className="section-note">Mixed + mastered credits<br />for independent releases.</p></div><div className="client-release-grid">{projects.map((project, index) => <article className="client-release-card" key={project.title}><div className="client-release-art"><img src={project.image} alt={`${project.title} cover art`} /><span>0{index + 1}</span><a aria-label={`Listen to ${project.title} on Spotify`} className="play-button" href={project.spotifyUrl} target="_blank" rel="noreferrer">▶</a></div><div className="client-release-meta"><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p>{project.artist}</p><p className="client-release-note">{project.note}</p><a className="project-link" href={project.spotifyUrl} target="_blank" rel="noreferrer">Listen on Spotify <RedirectIcon /></a></div></article>)}</div></section>
@@ -112,7 +129,7 @@ function GalleryPage() {
     }, []);
 
     return <div className="site-shell gallery-page">
-        <header className="nav wrap"><a className="wordmark" href="/"><img className="wordmark-logo" src="/images/joh-logo.png" alt="JOH logo" /> <span>Charles Agaloos</span></a><nav><a href="/">Home</a><a href="#gallery-grid">Gallery</a><a href="/#work">Client work</a><a className="nav-cta" href="/#contact">Start a project <RedirectIcon /></a></nav></header>
+        <SiteNav />
         <main>
             <section className="gallery-hero wrap"><p className="eyebrow">Visual archive · mixing + music</p><h1>Inside the<br /><em>sound.</em></h1><p>Artist identity, studio sessions, live moments, and release stories connected to the records I mix and master.</p><div className="gallery-hero-meta"><span>06 images · 9 videos</span><span>Mixing · mastering · music</span></div></section>
             <section id="gallery-grid" className="gallery-grid-section wrap"><div className="gallery-grid">{galleryImages.map((item, index) => <figure className={`gallery-item ${index < 8 ? `gallery-item-${index + 1}` : 'gallery-item-extra'}`} key={item.title}><div className="gallery-image"><img src={item.image} alt={item.title} loading={index > 2 ? 'lazy' : 'eager'} /></div><figcaption><div><p className="eyebrow">{item.label}</p><h2>{item.title}</h2></div><span>{item.detail}</span></figcaption></figure>)}</div></section>
@@ -458,7 +475,7 @@ function App() {
     }, [isBeforeAfterPlaying]);
 
     return <div className="site-shell">
-        <header className="nav wrap"><a className="wordmark" href="#top"><img className="wordmark-logo" src="/images/joh-logo.png" alt="JOH logo" /> <span>Charles Agaloos</span></a><nav><a href="#services">Services</a><a href="#work">Client work</a><a href="/gallery">Gallery</a><a href="#originals">Originals</a><a href="#process">Process</a><a href="#contact">Contact</a><a className="nav-cta" href="#contact">Start a project <span>↗</span></a></nav></header>
+        <SiteNav />
 
         <main id="top">
             <section className="hero wrap">
