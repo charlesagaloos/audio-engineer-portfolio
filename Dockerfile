@@ -33,6 +33,9 @@ FROM php:8.5-cli
 ENV APP_ENV=production \
     APP_DEBUG=false \
     LOG_CHANNEL=stderr \
+    SESSION_DRIVER=file \
+    CACHE_STORE=file \
+    QUEUE_CONNECTION=sync \
     PORT=8000
 
 RUN apt-get update \
@@ -59,6 +62,6 @@ USER www-data
 
 EXPOSE 8000
 
-# PORT is provided by DigitalOcean App Platform. APP_KEY must be configured
-# as an App Platform environment variable before deployment.
-CMD ["sh", "-c", "php artisan storage:link --force || true; php artisan optimize; exec php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
+# PORT is provided by Render or DigitalOcean App Platform. APP_KEY must be
+# configured as a service environment variable before deployment.
+CMD ["sh", "-c", "php artisan optimize; exec php artisan serve --host=0.0.0.0 --port=${PORT:-8000}"]
