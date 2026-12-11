@@ -19,7 +19,7 @@ const originalProjects = [
 
 const pluginGroups = [
     ['Waves', 'Vocal Rider', 'NS1', 'SSL Channel', 'SSL Comp', 'RCompressor', 'CLA-76', 'CLA-2A', 'NLS Channel', 'DeEsser', 'S1 Imager'],
-    ['Tone & dynamics', 'FabFilter Pro-Q 3', 'SSL Native X-Comp v6', 'Kush Clariphonic DSP MKII', 'Arturia Chorus DIMENSION-D', 'ValhallaVintageVerb', 'Wavesfactory Trackspacer 2.5'],
+    ['Tone & dynamics', 'FabFilter Pro-Q 3', 'SSL Native X-Comp v6', 'Kush Clariphonic DSP MKII', 'Arturia Chorus DIMENSION-D', 'ValhallaVintageVerb', 'Wavesfactory Trackspacer 2.5', 'Celemony Melodyne'],
     ['Mastering & delivery', 'iZotope Ozone 10', 'Youlean Loudness Meter', 'Antares Auto-Tune EFX'],
 ];
 
